@@ -350,7 +350,7 @@ static int wpa_driver_nl80211_testmode(void* priv, const u8* data, size_t data_l
     params = (struct wpa_driver_testmode_params*)data;
 
     /* Mask version field */
-    index = params->hdr.index & BITS(0, 23);
+    index = params->hdr.index & 0xFFFFFF; 
 
     switch (index) {
         case NL80211_TESTMODE_STATISTICS: {
@@ -423,7 +423,7 @@ static int wpa_driver_mediatek_set_country(void* priv, const char* alpha2_arg) {
         return -1;
     }
     os_memset(&iwr, 0, sizeof(iwr));
-    os_strlcpy(iwr.ifr_name, drv->first_bss->ifname, IFNAMSIZ);
+    os_strlcpy(iwr.ifr_name, bss->ifname, IFNAMSIZ);
     ret = snprintf(buf, sizeof(buf), "COUNTRY %s", alpha2_arg);
     if (ret < 0 || ret > sizeof(buf)) {
         wpa_printf(MSG_DEBUG, "%s: snprintf failed:%d", __func__, ret);
